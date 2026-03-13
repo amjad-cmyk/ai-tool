@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 AI Tools 2026 — For Everyone</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #2a2a3a;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --accent1: #ff6b6b;
+    --accent2: #ffd93d;
+    --accent3: #6bcb77;
+    --accent4: #4d96ff;
+    --accent5: #c77dff;
+    --accent6: #ff9a3c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 500px;
+    background: radial-gradient(ellipse, rgba(77,150,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(77,150,255,0.15);
+    color: var(--accent4);
+    border: 1px solid rgba(77,150,255,0.3);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--accent4); }
+  .hero p {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 50px;
+    font-weight: 300;
+  }
+
+  /* FILTERS */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 0 24px 48px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(var(--bg), var(--bg) 80%, transparent);
+    padding-top: 16px;
+  }
+  .filter-btn {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent4);
+    color: var(--accent4);
+    background: rgba(77,150,255,0.08);
+  }
+  .filter-btn[data-cat="Writing"].active { color: var(--accent2); border-color: var(--accent2); background: rgba(255,217,61,0.08); }
+  .filter-btn[data-cat="Images"].active { color: var(--accent5); border-color: var(--accent5); background: rgba(199,125,255,0.08); }
+  .filter-btn[data-cat="Video"].active { color: var(--accent1); border-color: var(--accent1); background: rgba(255,107,107,0.08); }
+  .filter-btn[data-cat="Audio"].active { color: var(--accent3); border-color: var(--accent3); background: rgba(107,203,119,0.08); }
+  .filter-btn[data-cat="Productivity"].active { color: var(--accent6); border-color: var(--accent6); background: rgba(255,154,60,0.08); }
+  .filter-btn[data-cat="Research"].active { color: #00d4ff; border-color: #00d4ff; background: rgba(0,212,255,0.08); }
+  .filter-btn[data-cat="Business"].active { color: #ff85c2; border-color: #ff85c2; background: rgba(255,133,194,0.08); }
+  .filter-btn[data-cat="Design"].active { color: #a8ff78; border-color: #a8ff78; background: rgba(168,255,120,0.08); }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    padding: 0 24px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* CARDS */
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.25s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .tool-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.12); }
+  .tool-card:hover::before { opacity: 1; }
+
+  .tool-card[data-cat="Writing"]::before { background: linear-gradient(135deg, rgba(255,217,61,0.04), transparent); }
+  .tool-card[data-cat="Images"]::before { background: linear-gradient(135deg, rgba(199,125,255,0.05), transparent); }
+  .tool-card[data-cat="Video"]::before { background: linear-gradient(135deg, rgba(255,107,107,0.05), transparent); }
+  .tool-card[data-cat="Audio"]::before { background: linear-gradient(135deg, rgba(107,203,119,0.05), transparent); }
+  .tool-card[data-cat="Productivity"]::before { background: linear-gradient(135deg, rgba(255,154,60,0.05), transparent); }
+  .tool-card[data-cat="Research"]::before { background: linear-gradient(135deg, rgba(0,212,255,0.05), transparent); }
+  .tool-card[data-cat="Business"]::before { background: linear-gradient(135deg, rgba(255,133,194,0.05), transparent); }
+  .tool-card[data-cat="Design"]::before { background: linear-gradient(135deg, rgba(168,255,120,0.05), transparent); }
+
+  .tool-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .tool-num {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    margin-bottom: 4px;
+  }
+  .tool-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .cat-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .cat-Writing { background: rgba(255,217,61,0.12); color: var(--accent2); }
+  .cat-Images { background: rgba(199,125,255,0.12); color: var(--accent5); }
+  .cat-Video { background: rgba(255,107,107,0.12); color: var(--accent1); }
+  .cat-Audio { background: rgba(107,203,119,0.12); color: var(--accent3); }
+  .cat-Productivity { background: rgba(255,154,60,0.12); color: var(--accent6); }
+  .cat-Research { background: rgba(0,212,255,0.12); color: #00d4ff; }
+  .cat-Business { background: rgba(255,133,194,0.12); color: #ff85c2; }
+  .cat-Design { background: rgba(168,255,120,0.12); color: #a8ff78; }
+
+  .tool-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .tool-use {
+    font-size: 13px;
+    color: var(--text);
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 10px 14px;
+    border-left: 3px solid;
+    font-weight: 400;
+  }
+  .tool-use strong { font-weight: 500; color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+
+  [data-cat="Writing"] .tool-use { border-color: var(--accent2); }
+  [data-cat="Images"] .tool-use { border-color: var(--accent5); }
+  [data-cat="Video"] .tool-use { border-color: var(--accent1); }
+  [data-cat="Audio"] .tool-use { border-color: var(--accent3); }
+  [data-cat="Productivity"] .tool-use { border-color: var(--accent6); }
+  [data-cat="Research"] .tool-use { border-color: #00d4ff; }
+  [data-cat="Business"] .tool-use { border-color: #ff85c2; }
+  [data-cat="Design"] .tool-use { border-color: #a8ff78; }
+
+  .hidden { display: none !important; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 0 24px 24px;
+  }
+  .search-input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    width: 100%;
+    max-width: 480px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input::placeholder { color: var(--muted); }
+  .search-input:focus { border-color: var(--accent4); }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 0 24px 40px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--accent4); }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; padding: 0 16px 60px; }
+    .hero { padding: 60px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">2026 Edition</div>
+  <h1>100 AI Tools<br><span>For Everyone</span></h1>
+  <p>No coding. No tech degree. Just tools that make your life easier, faster, and more creative.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">100</div><div class="stat-label">Tools</div></div>
+  <div class="stat"><div class="stat-num">8</div><div class="stat-label">Categories</div></div>
+  <div class="stat"><div class="stat-num">0</div><div class="stat-label">Coding Required</div></div>
+</div>
+
+<div class="search-wrap">
+  <input class="search-input" type="text" placeholder="Search tools..." id="searchInput" oninput="filterTools()">
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-cat="All" onclick="setFilter('All')">✦ All</button>
+  <button class="filter-btn" data-cat="Writing" onclick="setFilter('Writing')">✍️ Writing</button>
+  <button class="filter-btn" data-cat="Images" onclick="setFilter('Images')">🎨 Images</button>
+  <button class="filter-btn" data-cat="Video" onclick="setFilter('Video')">🎬 Video</button>
+  <button class="filter-btn" data-cat="Audio" onclick="setFilter('Audio')">🎙️ Audio</button>
+  <button class="filter-btn" data-cat="Productivity" onclick="setFilter('Productivity')">⚡ Productivity</button>
+  <button class="filter-btn" data-cat="Research" onclick="setFilter('Research')">🔍 Research</button>
+  <button class="filter-btn" data-cat="Business" onclick="setFilter('Business')">💼 Business</button>
+  <button class="filter-btn" data-cat="Design" onclick="setFilter('Design')">✏️ Design</button>
+</div>
+
+<div class="grid" id="toolGrid"></div>
+
+<footer>
+  Compiled March 2026 · Tools and features may evolve · Always verify pricing on official sites
+</footer>
+
+<script>
+const tools = [
+  // WRITING (16)
+  { n:1, name:"Claude", cat:"Writing", desc:"Anthropic's flagship AI assistant — great for nuanced writing, analysis, and long-form thinking. Feels like talking to a thoughtful, knowledgeable friend.", use:"Draft emails, essays, summaries, or just ask it anything." },
+  { n:2, name:"ChatGPT", cat:"Writing", desc:"OpenAI's popular AI chatbot, now deeply integrated with browsing, image generation, and custom GPTs for almost any task.", use:"Write social posts, cover letters, brainstorm ideas." },
+  { n:3, name:"Gemini", cat:"Writing", desc:"Google's AI deeply connected to Search, Docs, and Gmail. Excellent for pulling together real-time information.", use:"Summarize articles, draft Google Docs, or research topics." },
+  { n:4, name:"Jasper", cat:"Writing", desc:"Purpose-built for marketing copy — trained on what converts. Includes brand voice settings so content stays consistent.", use:"Write blog posts, ad copy, and product descriptions fast." },
+  { n:5, name:"Copy.ai", cat:"Writing", desc:"Simple, quick copywriting tool popular with small business owners. Huge library of templates for every format imaginable.", use:"Generate taglines, email subject lines, or Instagram captions." },
+  { n:6, name:"Grammarly", cat:"Writing", desc:"Writing assistant that checks grammar, tone, clarity, and plagiarism. Works inside Gmail, Google Docs, and your browser.", use:"Polish any written communication before you send it." },
+  { n:7, name:"Notion AI", cat:"Writing", desc:"AI built inside Notion that helps you write, summarize, and organize notes and documents without leaving your workspace.", use:"Summarize meeting notes or turn a bullet list into a full draft." },
+  { n:8, name:"Sudowrite", cat:"Writing", desc:"Designed specifically for creative and fiction writers. Offers story beats, character dialogue, and description enhancement.", use:"Overcome writer's block and enrich your fiction writing." },
+  { n:9, name:"Wordtune", cat:"Writing", desc:"Rewrites sentences to be clearer, shorter, or more formal. Understands context better than simple paraphrase tools.", use:"Rephrase awkward sentences without losing your meaning." },
+  { n:10, name:"Hemingway App", cat:"Writing", desc:"AI highlights dense, complex writing and suggests simpler alternatives. Named after the master of plain prose.", use:"Make your writing easier to read for any audience." },
+  { n:11, name:"Rytr", cat:"Writing", desc:"Affordable AI writing tool with 40+ use-case templates. Great for beginners wanting to explore AI-assisted writing.", use:"Create blog intros, product bios, or short-form content." },
+  { n:12, name:"Writesonic", cat:"Writing", desc:"Comprehensive writing platform with an AI Article Writer that can produce full SEO-optimized blog posts from a keyword.", use:"Create long articles, landing pages, and newsletters." },
+  { n:13, name:"Quillbot", cat:"Writing", desc:"Popular paraphrasing and summarization tool. Especially loved by students for rewording and condensing text.", use:"Summarize a long document or rewrite a paragraph." },
+  { n:14, name:"Otter.ai", cat:"Writing", desc:"Transcribes meetings and voice recordings in real time. Integrates with Zoom, Teams, and Google Meet automatically.", use:"Never take manual meeting notes again." },
+  { n:15, name:"Descript", cat:"Writing", desc:"Edit audio and video by editing the transcript — delete a word in text and it disappears from the recording.", use:"Podcast editing and video transcription made effortless." },
+  { n:16, name:"Perplexity", cat:"Research", desc:"AI-powered search engine that gives cited, conversational answers instead of a list of links. Feels like a brilliant research companion.", use:"Deep-dive into any topic with sources you can verify." },
+
+  // IMAGES (14)
+  { n:17, name:"Midjourney", cat:"Images", desc:"The gold standard for AI art generation. Produces strikingly beautiful, painterly images. Used by designers worldwide.", use:"Create illustrations, concept art, or unique visuals for any project." },
+  { n:18, name:"DALL·E 3", cat:"Images", desc:"OpenAI's image generator built into ChatGPT. Understands complex text prompts and generates coherent, detailed images.", use:"Make custom images for presentations, social media, or blogs." },
+  { n:19, name:"Adobe Firefly", cat:"Images", desc:"Adobe's AI image tool trained on licensed content — safe for commercial use. Integrated into Photoshop and Illustrator.", use:"Generate images for professional, commercial projects legally." },
+  { n:20, name:"Stable Diffusion", cat:"Images", desc:"Open-source image model powering hundreds of apps. Huge community of custom styles and fine-tuned versions.", use:"Generate images with specific artistic styles or via third-party apps." },
+  { n:21, name:"Ideogram", cat:"Images", desc:"Exceptional at generating images with readable, accurate text — a longtime weakness of AI image tools.", use:"Create posters, flyers, or any image that needs legible text." },
+  { n:22, name:"Leonardo.ai", cat:"Images", desc:"Highly controllable image generation platform with style training. Popular for game assets and consistent character design.", use:"Create a consistent visual brand or character across many images." },
+  { n:23, name:"Canva AI", cat:"Images", desc:"Canva's suite of AI tools — Magic Design, AI image generation, and background removal — all inside the world's most popular design app.", use:"Design social posts, presentations, and graphics with AI help." },
+  { n:24, name:"Clipdrop", cat:"Images", desc:"Collection of AI photo-editing tools: remove backgrounds, erase objects, upscale images, change lighting.", use:"Clean up and enhance photos without Photoshop skills." },
+  { n:25, name:"Krea AI", cat:"Images", desc:"Real-time AI image generation and upscaling. You sketch or describe and see results live as you type.", use:"Rapidly explore visual ideas with instant feedback." },
+  { n:26, name:"Photoroom", cat:"Images", desc:"Remove backgrounds and replace them instantly. Widely used by small businesses for product photos.", use:"Create clean, professional product images for your shop." },
+  { n:27, name:"Magnific AI", cat:"Images", desc:"AI upscaling that adds realistic detail to low-resolution images, even hallucinating plausible textures.", use:"Turn a blurry old photo into a sharp, detailed image." },
+  { n:28, name:"Remini", cat:"Images", desc:"Photo enhancement app for faces — sharpens old or blurry photos to stunning clarity. Beloved for restoring family photos.", use:"Restore and enhance old family photographs beautifully." },
+  { n:29, name:"Lensa AI", cat:"Images", desc:"Turns selfies into artistic portraits in various styles — anime, fantasy, painterly, and more.", use:"Create fun artistic portraits of yourself or loved ones." },
+  { n:30, name:"Pika Labs", cat:"Video", desc:"Text and image to video AI. Generates short, high-quality video clips from descriptions with impressive motion quality.", use:"Turn a product photo or description into an animated video clip." },
+
+  // VIDEO (12)
+  { n:31, name:"Runway ML", cat:"Video", desc:"Professional-grade AI video editor and generator. Used by filmmakers for VFX, background replacement, and generative video.", use:"Create cinematic-quality video content without a film crew." },
+  { n:32, name:"Sora", cat:"Video", desc:"OpenAI's text-to-video model that generates remarkably realistic one-minute clips from text descriptions.", use:"Generate a video scene by describing what you want to see." },
+  { n:33, name:"HeyGen", cat:"Video", desc:"Create AI avatar videos for business communication. Upload a script and get a photorealistic talking-head video.", use:"Make training videos, explainers, or personalized sales videos." },
+  { n:34, name:"Synthesia", cat:"Video", desc:"Similar to HeyGen — enterprise-grade AI video creation with hundreds of avatar choices and 120+ languages.", use:"Create multilingual training or onboarding videos at scale." },
+  { n:35, name:"Invideo AI", cat:"Video", desc:"Turn a text prompt or blog post into a full video with stock footage, voiceover, and subtitles automatically.", use:"Repurpose written content into YouTube or social videos." },
+  { n:36, name:"CapCut AI", cat:"Video", desc:"TikTok's popular video editor now packed with AI tools: auto captions, background removal, and voice changer.", use:"Edit social videos on your phone with one-tap AI effects." },
+  { n:37, name:"Luma Dream Machine", cat:"Video", desc:"Generates smooth, realistic video from images or text. Especially good at camera movement and physical interactions.", use:"Animate a still photo or bring a scene to life from a description." },
+  { n:38, name:"Kling AI", cat:"Video", desc:"Chinese-developed video AI notable for understanding physical world dynamics — liquids, interactions, and movement.", use:"Create realistic motion video from images or text prompts." },
+  { n:39, name:"Wondershare Filmora AI", cat:"Video", desc:"Video editor with AI features for cutting, audio cleaning, subtitle generation, and scene detection built in.", use:"Edit home videos and content creator clips efficiently." },
+  { n:40, name:"OpusClip", cat:"Video", desc:"Automatically finds the best moments in long videos and cuts them into viral-ready short clips for TikTok, Reels, etc.", use:"Repurpose a long YouTube video into a week of short-form content." },
+  { n:41, name:"Captions", cat:"Video", desc:"Auto-generates animated captions for videos and adds eye contact correction, audio enhancement, and AI B-roll.", use:"Make your talking-head videos more engaging and accessible." },
+  { n:42, name:"Veed.io", cat:"Video", desc:"Browser-based video editor with strong AI tools: auto subtitles, noise removal, and avatar generation.", use:"Quick professional video editing without software installation." },
+
+  // AUDIO (10)
+  { n:43, name:"ElevenLabs", cat:"Audio", desc:"Incredibly realistic AI voice synthesis. Clone any voice or use hundreds of pre-built voices in 29 languages.", use:"Create voiceovers for videos, podcasts, or audiobooks instantly." },
+  { n:44, name:"Suno AI", cat:"Audio", desc:"Create full songs — vocals, instruments, everything — from a text prompt. Surprisingly polished output for any genre.", use:"Generate a jingle, background music, or a full song from a description." },
+  { n:45, name:"Udio", cat:"Audio", desc:"Competitor to Suno with exceptional audio quality and fine-grained control over musical style and instrumentation.", use:"Make custom music for videos, podcasts, or creative projects." },
+  { n:46, name:"Adobe Podcast AI", cat:"Audio", desc:"Removes background noise and enhances voice recordings to studio quality — works on any microphone recording.", use:"Make any voice recording sound like it was done in a professional studio." },
+  { n:47, name:"Murf AI", cat:"Audio", desc:"Text-to-speech platform with 120+ realistic voices for professional narration, e-learning, and corporate content.", use:"Add a professional voiceover to your presentation or explainer." },
+  { n:48, name:"Resemble AI", cat:"Audio", desc:"Voice cloning and custom AI voice creation for apps, games, and media. Real-time voice conversion included.", use:"Create a consistent brand voice for your product or content." },
+  { n:49, name:"Podcastle", cat:"Audio", desc:"Record, transcribe, edit, and enhance podcasts with AI. Includes a text-to-speech-to-audio revoice feature.", use:"Start and produce a professional podcast from a browser." },
+  { n:50, name:"Krisp", cat:"Audio", desc:"Real-time noise cancellation for calls. Removes background noise, echo, and even other voices from your microphone.", use:"Sound professional on calls, even from a noisy home or café." },
+  { n:51, name:"Soundraw", cat:"Audio", desc:"Generate royalty-free background music customized to your exact length and mood. No subscription for basic use.", use:"Find the perfect background music for any video or podcast." },
+  { n:52, name:"Whisper (via apps)", cat:"Audio", desc:"OpenAI's best-in-class speech recognition available through many apps. Extremely accurate across accents and languages.", use:"Transcribe interviews, meetings, or voice notes with high accuracy." },
+
+  // PRODUCTIVITY (16)
+  { n:53, name:"Microsoft Copilot", cat:"Productivity", desc:"AI woven into Word, Excel, PowerPoint, and Outlook. Drafts documents, creates charts, and summarizes emails for you.", use:"Let AI draft your next Word document or Excel formula." },
+  { n:54, name:"Google Workspace AI", cat:"Productivity", desc:"Gemini inside Gmail, Docs, Sheets, and Slides. Summarizes email threads, writes drafts, and generates formulas.", use:"Have AI respond to emails or build a presentation from notes." },
+  { n:55, name:"Reclaim AI", cat:"Productivity", desc:"Automatically schedules your tasks, habits, and focus blocks around your meetings — manages your calendar intelligently.", use:"Stop manually juggling your calendar; let AI find time for you." },
+  { n:56, name:"Motion", cat:"Productivity", desc:"AI calendar and task manager that dynamically rearranges your schedule when priorities change or you fall behind.", use:"Stay on top of tasks without obsessing over your to-do list." },
+  { n:57, name:"Mem AI", cat:"Productivity", desc:"AI note-taking app that automatically connects related notes and surfaces relevant information when you need it.", use:"Build a second brain that surfaces the right info at the right moment." },
+  { n:58, name:"Taskade", cat:"Productivity", desc:"AI workspace for projects, notes, and mind maps. Generates project plans and workflows from a single sentence.", use:"Ask AI to create a full project plan and task list instantly." },
+  { n:59, name:"Fireflies.ai", cat:"Productivity", desc:"AI meeting assistant that records, transcribes, and summarizes every call. Searchable meeting history across all platforms.", use:"Search across all your past meetings for any topic discussed." },
+  { n:60, name:"Notion AI", cat:"Productivity", desc:"Embedded AI in Notion for drafting, editing, summarizing, and translating content inside your notes.", use:"Turn messy notes into structured documents with one click." },
+  { n:61, name:"Coda AI", cat:"Productivity", desc:"AI features inside Coda docs that can write, summarize, and even automate repetitive document tasks.", use:"Create living documents that update themselves intelligently." },
+  { n:62, name:"Zapier AI", cat:"Productivity", desc:"Automate workflows between 6,000+ apps using plain English instructions — no coding whatsoever.", use:"Automatically save email attachments to Google Drive, for example." },
+  { n:63, name:"Make (Integromat)", cat:"Productivity", desc:"Visual automation platform similar to Zapier with AI scenario building. Great for complex multi-step automations.", use:"Build automated workflows between your favorite apps." },
+  { n:64, name:"Superhuman AI", cat:"Productivity", desc:"Email client with AI that drafts replies, summarizes threads, and predicts who needs follow-up.", use:"Hit inbox zero faster with AI-assisted email management." },
+  { n:65, name:"Shortwave", cat:"Productivity", desc:"Gmail-based client with AI summarization, thread bundling, and a powerful AI assistant for email search and drafting.", use:"Understand long email threads in seconds with AI summaries." },
+  { n:66, name:"Clarity (by Microsoft)", cat:"Productivity", desc:"AI analytics for websites showing heatmaps, session recordings, and intelligent insights on user behavior.", use:"Understand how visitors use your website without technical expertise." },
+  { n:67, name:"Merlin AI", cat:"Productivity", desc:"Browser extension that puts AI assistants on any webpage — summarize articles, translate text, or ask about any content.", use:"Get AI help while you browse without switching apps." },
+  { n:68, name:"Limitless AI", cat:"Productivity", desc:"Wearable and software AI that captures your day, meetings, and conversations — builds a searchable personal memory.", use:"Never forget a conversation or commitment again." },
+
+  // RESEARCH (10)
+  { n:69, name:"Elicit", cat:"Research", desc:"AI research assistant that searches academic papers, extracts key findings, and synthesizes literature for you.", use:"Research any scientific topic without reading every paper yourself." },
+  { n:70, name:"Consensus", cat:"Research", desc:"Search engine for scientific research. Shows what the scientific literature agrees on for any question you ask.", use:"Get evidence-based answers on health, science, and policy topics." },
+  { n:71, name:"Scite", cat:"Research", desc:"Shows whether papers have been cited in a supporting or contradicting way — understand the academic debate instantly.", use:"Evaluate how credible a research claim really is." },
+  { n:72, name:"SciSpace", cat:"Research", desc:"Read and understand research papers with AI that explains complex concepts and answers questions about any paper.", use:"Finally understand dense academic papers in plain language." },
+  { n:73, name:"ChatPDF", cat:"Research", desc:"Upload any PDF and chat with it — ask questions, get summaries, and extract specific information instantly.", use:"Understand contracts, reports, or textbooks without reading cover to cover." },
+  { n:74, name:"NotebookLM", cat:"Research", desc:"Google's AI research notebook that reads your documents and lets you ask questions, find connections, and generate audio overviews.", use:"Upload multiple documents and ask questions across all of them." },
+  { n:75, name:"Semantic Scholar", cat:"Research", desc:"Free AI-powered academic search engine by Allen Institute. Finds papers and surfaces the most influential citations.", use:"Find the most important research on any academic topic." },
+  { n:76, name:"Explainpaper", cat:"Research", desc:"Highlight any confusing passage in a research paper and get an instant, plain-language explanation.", use:"Understand difficult academic writing without a PhD." },
+  { n:77, name:"ResearchRabbit", cat:"Research", desc:"Visualize connections between research papers and discover related work in an interactive, explorable graph.", use:"Explore a new field visually and find papers you'd have missed." },
+  { n:78, name:"Tavily", cat:"Research", desc:"AI search API optimized for deep research — returns comprehensive, citation-backed results for complex queries.", use:"Get comprehensive research answers with full source attribution." },
+
+  // BUSINESS (16)
+  { n:79, name:"Salesforce Einstein", cat:"Business", desc:"AI built into Salesforce CRM that predicts deals, writes emails, and automates sales follow-ups.", use:"Prioritize which leads to call and have AI draft the outreach." },
+  { n:80, name:"HubSpot AI", cat:"Business", desc:"AI marketing, sales, and service tools inside HubSpot. Writes emails, blogs, and ad copy from your CRM data.", use:"Send personalized marketing emails to thousands automatically." },
+  { n:81, name:"Intercom Fin", cat:"Business", desc:"AI customer support agent that resolves customer questions instantly, escalating only complex issues to humans.", use:"Handle 70%+ of customer support tickets without hiring more staff." },
+  { n:82, name:"Tidio", cat:"Business", desc:"AI chatbot for small business websites. Answers visitor questions, captures leads, and integrates with your store.", use:"Never miss a customer inquiry on your website again." },
+  { n:83, name:"Beautiful.ai", cat:"Business", desc:"AI presentation designer that auto-formats slides as you add content, keeping everything visually consistent.", use:"Create investor or client presentations that look designer-made." },
+  { n:84, name:"Gamma.app", cat:"Business", desc:"Create beautiful presentations, documents, and websites from a prompt in seconds. Auto-designs everything for you.", use:"Turn a rough outline into a polished slide deck in minutes." },
+  { n:85, name:"Tome", cat:"Business", desc:"AI storytelling and presentation tool that creates narrative-driven slide decks with smart design and content suggestions.", use:"Build compelling pitch decks and strategy presentations fast." },
+  { n:86, name:"Durable", cat:"Business", desc:"Build a complete small business website — with copy, images, and SEO — in 30 seconds from a business description.", use:"Launch a professional website for your business today, for free." },
+  { n:87, name:"Framer AI", cat:"Business", desc:"Full website builder with AI that designs, writes, and builds complete websites from a prompt.", use:"Create a beautiful, responsive website without designers or developers." },
+  { n:88, name:"Looka", cat:"Business", desc:"AI logo and brand identity generator. Creates professional logos, brand colors, and business card designs.", use:"Get a complete brand identity for your business in minutes." },
+  { n:89, name:"Namelix", cat:"Business", desc:"Generates creative, available business names using AI. Filters by style, length, and domain availability.", use:"Find the perfect name for your new business or product." },
+  { n:90, name:"Rows AI", cat:"Business", desc:"AI spreadsheet that can analyze your data, generate charts, and write insights just from asking questions.", use:"Ask questions about your data in plain English instead of writing formulas." },
+  { n:91, name:"Visme AI", cat:"Business", desc:"Create infographics, presentations, and data visualizations with AI. Templates for every business use case.", use:"Make data visually compelling for reports and presentations." },
+  { n:92, name:"Browse AI", cat:"Business", desc:"Extracts data from any website on a schedule without coding — monitor prices, job listings, or competitor info.", use:"Automatically track competitor pricing or job postings." },
+  { n:93, name:"Relay.app", cat:"Business", desc:"AI-powered workflow automation that involves humans in the loop at the right moments. More flexible than Zapier.", use:"Automate business workflows that need occasional human decisions." },
+  { n:94, name:"Fathom", cat:"Business", desc:"Free AI meeting recorder for Zoom that captures highlights, creates action items, and syncs to your CRM automatically.", use:"Stop scrambling to take notes on sales calls — Fathom does it for you." },
+
+  // DESIGN (6)
+  { n:95, name:"Figma AI", cat:"Design", desc:"AI features inside the world's leading design tool. Auto-layout, design suggestions, and content generation.", use:"Design apps and websites faster with AI assistance in Figma." },
+  { n:96, name:"Uizard", cat:"Design", desc:"Sketch a wireframe by hand, take a photo, and AI turns it into a digital, interactive prototype in seconds.", use:"Turn a napkin sketch into a real app prototype instantly." },
+  { n:97, name:"Relume", cat:"Design", desc:"Generate full website wireframes and sitemaps from a prompt, ready to copy into Figma or Webflow.", use:"Plan an entire website structure with AI before touching a design tool." },
+  { n:98, name:"Khroma", cat:"Design", desc:"AI color palette generator that learns your personal color taste and generates infinite harmonious palettes.", use:"Find the perfect color palette for any design project." },
+  { n:99, name:"Fontjoy", cat:"Design", desc:"AI font pairing tool that generates harmonious font combinations from thousands of Google Fonts.", use:"Find beautiful font pairings for your brand or project instantly." },
+  { n:100, name:"Microsoft Designer", cat:"Design", desc:"Free AI design tool from Microsoft for social graphics, invitations, and images. DALL-E powered generation built in.", use:"Create polished social media graphics and invitations for free." },
+];
+
+let currentFilter = 'All';
+
+function renderCards(filteredTools) {
+  const grid = document.getElementById('toolGrid');
+  grid.innerHTML = '';
+  filteredTools.forEach((t, i) => {
+    const card = document.createElement('div');
+    card.className = 'tool-card';
+    card.dataset.cat = t.cat;
+    card.style.animationDelay = `${i * 0.03}s`;
+    card.innerHTML = `
+      <div class="tool-header">
+        <div>
+          <div class="tool-num">#${String(t.n).padStart(2,'0')}</div>
+          <div class="tool-name">${t.name}</div>
+        </div>
+        <div class="cat-badge cat-${t.cat}">${t.cat}</div>
+      </div>
+      <p class="tool-desc">${t.desc}</p>
+      <div class="tool-use"><strong>Try it for</strong>${t.use}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function setFilter(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  filterTools();
+}
+
+function filterTools() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = tools.filter(t => {
+    const matchCat = currentFilter === 'All' || t.cat === currentFilter;
+    const matchSearch = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.use.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+  renderCards(filtered);
+}
+
+renderCards(tools);
+</script>
+</body>
+</html>
